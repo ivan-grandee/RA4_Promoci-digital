@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafoli Creatiu - IA Videos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #fef2f2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            justify-content: center;
+
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Navegación */
+        .client-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Grid de videos - MODIFICADO */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 500px));
+            gap: 30px;
+            margin: 3rem 0;
+            justify-content: center;
+            justify-items: center; /* Centra las tarjetas horizontalmente */
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            display: none;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto; /* Asegura el centrado */
+        }
+
+        .video-card.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .video-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .video-header i {
+            font-size: 1.8rem;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 65%; /* Más alto que 16:9 para videos más grandes */
+            height: 0;
+            background: #000;
+        }
+
+        .video-container iframe,
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .tools-used {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .tool-tag {
+            background: #e0f2fe;
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .prompt-section {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .prompt-section h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .prompt-text {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            border: 1px solid #e2e8f0;
+            overflow-x: auto;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray);
+            border-top: 1px solid #e2e8f0;
+            margin-top: 3rem;
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+                max-width: 95%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .client-filter {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 90%;
+            }
+            
+            .video-card {
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <div>
+                    <h1>Portafolio Creativo con IA</h1>
+                    <p class="subtitle">Vídeos generados con Inteligencia Artificial para redes sociales</p>
+                </div>
+            </div>
+            <p>Este sitio muestra los videos creados con diferentes herramientas de IA para clientes reales. Cada proyecto incluye la ficha técnica, el proceso de creación y los prompts utilizados.</p>
+        </header>
+
+        <!-- Filtro por cliente -->
+        <div class="client-filter">
+            <button class="filter-btn active" data-filter="all">Tots els Clientes</button>
+            <button class="filter-btn" data-filter="cuiner">Croquetas de pollo</button>
+            <button class="filter-btn" data-filter="viatges">Cámping Ecos de Paz</button>
+        </div>
+
+        <!-- Grid de videos -->
+        <div class="video-grid">
+            <!-- Video 1: Cuiner -->
+            <div class="video-card active" data-client="cuiner">
+                <div class="video-header">
+                    <i class="fas fa-utensils"></i>
+                    <div>
+                        <h3>Croquetas de pollo</h3>
+                        <p>Vídeo per a Instagram y TikTok</p>
+                    </div>
+                </div>
+                <div class="video-container">
+                    <video src="videos/croquetas-de-pollo-caseras (3).mp4" 
+                           title="Video croquetas de pollo" 
+                           controls>
+                    </video>
+                </div>
+                <div class="video-info">
+                    <h4>Croquetas de pollo - Receta en menos de 60 segundos</h4>
+                    <p><strong>Durada:</strong> -60 segundos</p>
+                    <p><strong>Objectiu:</strong> Mostrar la receta de croquetas de pollo en un video corto y facil de entender.</p>
+                    
+                    <div class="tools-used">
+                        <span class="tool-tag">Fliki AI</span>
+                        <span class="tool-tag">PixVerse IA</span>
+                    </div>
+                    
+                    <div class="prompt-section">
+                        <h4>Prompt para el video</h4>
+                        <div class="prompt-text">
+                            "Generar video vertical (9:16), 18-20s, estilo TikTok/Reel. Promociona receta completa de croquetas de pollo en YouTube. Presentador: Rostro y complexión física similar a la imagen de referencia (joven, ropa casual), voz en off masculina con acento argentino, tono entusiasta y cercano. Escena: Cocina rústica, acogedora, muy iluminada, tonos cálidos (madera/ocre). Ritmo rápido, música pop/latina, con parada para sonido de crujido final.
+
+                            Guion (Voz y Acciones):
+
+                            (0-3s) CTA Inicial: Presentador gesticula sonriendo. Primer plano slow-motion de croqueta.
+
+                            VOZ: "Che, ¿cansado de croquetas aburridas? ¡Hoy te muestro el secreto para la masa más cremosa, boludo!"
+
+                            (3-9s) Bechamel Rápida: Montaje ultra-rápido: 1. Derretir 100g de mantequilla. 2. Añadir 100g de harina tamizada (cocinar). 3. Verter 500ml de leche y 300ml de caldo de pollo poco a poco hasta espesar.
+
+                            VOZ: "Manteca, harina, cocinamos bien. Leche, caldito, a fuego lento, ¡y a mezclar! La cremosidad es todo."
+
+                            (9-15s) Sabor y Enfriado: Primer plano de 200g de pollo triturado incorporándose. Condimentar con sal, pimienta y nuez moscada (alentí). Corta al presentador poniendo la masa en nevera (cubierta 'a piel').
+                            VOZ: "Pollo bien picadito, toquecito de sal y pimienta. ¡Y esa nuez moscada que te vuela la cabeza! A la heladera a enfriar por lo menos una noche. ¡El sabor se asienta!"
+
+                            (15-20s) Final y CTA: Montaje de rebozado (harina/huevo/pan rallado). Croquetas friéndose en aceite. Presa slow-motion del crujido (sonido destacado). Presentador reaparece señalando.
+
+                            VOZ: "Doraditas, crujientes por fuera, ¡una locura! El paso a paso completo, con todos los tips, te lo dejo en mi canal de YouTube. ¡Te espero!"        
+                            Requisitos: Usar transiciones dinámicas. Incluir texto superpuesto fijo en los últimos 3s: 'RECETA COMPLETA EN YOUTUBE'."
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Video 2: Cámping Ecos de Paz -->
+            <div class="video-card active" data-client="viatges">
+                <div class="video-header">
+                    <i class="fas fa-plane"></i>
+                    <div>
+                        <h3>Cámping Ecos de Paz</h3>
+                        <p>Vídeo per a Instagram i TikTok</p>
+                    </div>
+                </div>
+                <div class="video-container">
+                    <video src="videos/WhatsApp Video 2025-12-18 at 13.01.09.mp4" 
+                            title="Video muestra viajes" 
+                           controls>
+                    </video>
+                </div>
+                <div class="video-info">
+                    <h4>Escapada al Cámping Ecos de Paz</h4>
+                    <p><strong>Durada:</strong> 1 min</p>
+                    <p><strong>Objetivo:</strong> Mostrar bellezas naturales y experiencias únicas.</p>
+                    
+                    <div class="tools-used">
+                        <span class="tool-tag">Fliki</span>
+                        <span class="tool-tag">PixVerse IA</span>
+                        <span class="tool-tag">Murf.ai</span>
+                    </div>
+                    
+                    <div class="prompt-section">
+                        <h4>Prompt para el vídeo:</h4>
+                        <div class="prompt-text">
+                            "Genera un video promocional de 60 segundos para un camping rural llamado 'Ecos de Paz'. Formato vertical 9:16, estilo cinematográfico pero natural, ideal para Instagram Reels y TikTok.
+
+                            ESTILO Y ATMÓSFERA:
+                            - Paleta de colores: Verdes profundos del bosque, azules suaves del cielo, tonos tierra cálidos (ocres, marrones)
+                            - Iluminación: Hora dorada (amanecer/atardecer), luces cálidas, sombras suaves
+                            - Estética: Nostálgica, serena, auténtica, conexión con la naturaleza
+                            - Música: Instrumental suave de guitarra acústica o piano, con sonidos naturales de fondo (pájaros, brisa, agua)
+
+                            ESCENAS PRINCIPALES (estructura cronológica):
+
+                            [0-10 segundos] - INTRODUCCIÓN MÁGICA
+                            - Plano general lento: Amanecer sobre el camping, neblina entre los árboles
+                            - Texto superpuesto: 'Donde el tiempo se detiene...'
+                            - Sonido: Canto de pájaros matutinos, brisa suave
+                            - Transición suave con desenfoque
+
+                            [10-25 segundos] - LAS INSTALACIONES
+                            - Plano detalle: Cabaña de madera rústica con tejado de paja, chimenea humeante
+                            - Plano medio: Tienda de campaña boutique con decoración bohemia, alfombras y cojines
+                            - Plano detalle: Hamaca colgando entre dos robles centenarios
+                            - Plano general: Zona común con fogata circular y bancos de tronco
+                            - Texto: 'Alojamientos que abrazan la simplicidad'
+
+                            [25-40 segundos] - EXPERIENCIAS EN LA NATURALEZA
+                            - Plano secuencia: Senderismo por bosque de pinos, pies caminando sobre hojas secas
+                            - Plano detalle: Manos sosteniendo una taza de café caliente con vapor
+                            - Plano medio: Persona leyendo libro junto al río, reflejo en el agua
+                            - Plano general: Vistas panorámicas de montañas al fondo
+                            - Texto: 'Cada momento, una conexión'
+
+                            [40-55 segundos] - MOMENTOS ESPECIALES
+                            - Plano slow-motion: Fogata nocturna con chispas ascendiendo al cielo estrellado
+                            - Plano time-lapse: Movimiento de nubes sobre las cabañas
+                            - Plano detalle: Mesa con comida local (pan artesanal, miel, quesos)
+                            - Plano medio: Persona practicando yoga al amanecer
+                            - Texto: 'Encuentra tu paz interior'
+
+                            [55-60 segundos] - CIERRE EMOCIONAL
+                            - Plano ultra lento: Mariposa posándose en flor silvestre
+                            - Logo del camping 'Ecos de Paz' con tipografía orgánica
+                            - CTA final: 'Reserva tu escapada @ecosdepaz'
+                            - Sonido final: Nota musical sostenida que se desvanece
+
+                            EMOCIONES A TRANSMITIR:
+                            - Nostalgia por la simplicidad
+                            - Anhelo de desconexión digital
+                            - Serenidad interior
+                            - Conexión con lo esencial
+                            - Renovación espiritual
+
+                            Este video debe inspirar una sensación de escape inmediato, haciendo que el espectador suspire y piense: 'Necesito estar ahí'."
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de herramientas utilizadas -->
+        <section style="background: white; padding: 2rem; border-radius: 20px; margin: 3rem 0; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary);"> Herramientas de IA Utilizadas</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+                <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 15px; border-left: 5px solid var(--primary);">
+                    <h4><i class="fas fa-comment-dots"></i> ChatGPT</h4>
+                    <p>Generación de guiones, textos e ideas creativas.</p>
+                </div>
+                <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 15px; border-left: 5px solid var(--secondary);">
+                    <h4><i class="fas fa-video"></i> Fliki AI</h4>
+                    <p>Creación de vídeos a partir de text con plantillas profesionales.</p>
+                </div>
+                <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 15px; border-left: 5px solid #10b981;">
+                    <h4><i class="fas fa-image"></i> Midjourney/DALL-E</h4>
+                    <p>Generación de imágenes e ilustraciones de calidad.</p>
+                </div>
+                <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 15px; border-left: 5px solid #f59e0b;">
+                    <h4><i class="fas fa-wave-square"></i> ElevenLabs</h4>
+                    <p>Voces en off realistas en castellano.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Portafolio creado para la actividad de Promoción Digital - Módulo 1665 Digitalización</p>
+            <p>Vídeos generados con Inteligencia Artificial | Todos los derechos reservados a los clientes respectivos</p>
+            <div class="ai-badge">
+                <i class="fas fa-brain"></i>
+                Creado con IA y desarrollo web
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
