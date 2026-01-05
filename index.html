@@ -345,8 +345,6 @@
         <!-- Filtro por cliente -->
         <div class="client-filter">
             <button class="filter-btn active" data-filter="all">Tots els Clientes</button>
-            <button class="filter-btn" data-filter="cuiner">Croquetas de pollo</button>
-            <button class="filter-btn" data-filter="viatges">Cámping Ecos de Paz</button>
         </div>
 
         <!-- Grid de videos -->
@@ -404,7 +402,7 @@
                         </tr>
                         <tr>
                             <td><strong>Durada</strong></td>
-                            <td>18-20 segundos (formato ultra-corto para máxima retención)</td>
+                            <td>40 segundos (formato corto para máxima retención)</td>
                         </tr>
                         <tr>
                             <td><strong>Disseny</strong></td>
@@ -610,53 +608,5 @@
         </footer>
     </div>
 
-    <script>
-        // Filtrado de videos por cliente
-        document.querySelectorAll('.filter-btn').forEach(button => {
-            button.addEventListener('click', function() {
-                // Quitar clase active de todos
-                document.querySelectorAll('.filter-btn').forEach(btn => {
-                    btn.classList.remove('active');
-                });
-                
-                // Añadir al clickeado
-                this.classList.add('active');
-                
-                const filter = this.getAttribute('data-filter');
-                const videos = document.querySelectorAll('.video-card');
-                
-                videos.forEach(video => {
-                    if (filter === 'all' || video.getAttribute('data-client') === filter) {
-                        video.classList.add('active');
-                    } else {
-                        video.classList.remove('active');
-                    }
-                });
-            });
-        });
-
-        // Efecto hover mejorado para tarjetas
-        document.querySelectorAll('.video-card').forEach(card => {
-            card.addEventListener('mouseenter', function() {
-                const icon = this.querySelector('.video-header i');
-                if (icon) {
-                    icon.style.transform = 'scale(1.2)';
-                    icon.style.transition = 'transform 0.3s ease';
-                }
-            });
-            
-            card.addEventListener('mouseleave', function() {
-                const icon = this.querySelector('.video-header i');
-                if (icon) {
-                    icon.style.transform = 'scale(1)';
-                }
-            });
-        });
-
-        // Mostrar mensaje de carga (simulado)
-        window.addEventListener('load', function() {
-            console.log('🎬 Portafoli de vídeos IA carregat correctament');
-        });
-    </script>
 </body>
 </html>
