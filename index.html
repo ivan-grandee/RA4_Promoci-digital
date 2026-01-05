@@ -201,6 +201,51 @@
             font-weight: 600;
         }
 
+        /* Tabla de especificaciones */
+        .specs-table {
+            width: 100%;
+            margin: 1.5rem 0;
+            border-collapse: collapse;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .specs-table th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .specs-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        .specs-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .specs-table tr:hover td {
+            background: #f0f9ff;
+        }
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 1.5rem 0 0.5rem 0;
+            color: var(--primary);
+        }
+
+        .table-header i {
+            font-size: 1.2rem;
+        }
+
         .prompt-section {
             background: #f8fafc;
             border-radius: 10px;
@@ -222,6 +267,8 @@
             font-size: 0.9rem;
             border: 1px solid #e2e8f0;
             overflow-x: auto;
+            max-height: 300px;
+            overflow-y: auto;
         }
 
         /* Footer */
@@ -269,6 +316,15 @@
             
             .video-card {
                 max-width: 95%;
+            }
+            
+            .specs-table {
+                font-size: 0.9rem;
+            }
+            
+            .specs-table th,
+            .specs-table td {
+                padding: 0.75rem;
             }
         }
     </style>
@@ -319,6 +375,47 @@
                         <span class="tool-tag">Fliki AI</span>
                         <span class="tool-tag">PixVerse IA</span>
                     </div>
+                    
+                    <!-- Tabla de especificaciones para Video 1 -->
+                    <div class="table-header">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h4>Especificaciones Técnicas</h4>
+                    </div>
+                    <table class="specs-table">
+                        <tr>
+                            <th>Elemento</th>
+                            <th>Descripción</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Empresa</strong></td>
+                            <td>Restaurante "Cocina Casera" / Chef independiente</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Audiència</strong></td>
+                            <td>Jóvenes adultos (25-40 años) interesados en cocina casera, principiantes en cocina, amantes de la comida reconfortante</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Missatge</strong></td>
+                            <td>Mostrar que hacer croquetas caseras es fácil, rápido y satisfactorio. Promover el canal de YouTube con la receta completa</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Plataforma</strong></td>
+                            <td>Instagram Reels, TikTok, YouTube Shorts (formato vertical 9:16)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Durada</strong></td>
+                            <td>18-20 segundos (formato ultra-corto para máxima retención)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Disseny</strong></td>
+                            <td>
+                                • Sonido: Música pop/latina upbeat, sonido crunch destacado<br>
+                                • Efectos: Slow-motion, transiciones dinámicas, text overlay<br>
+                                • Colores: Tonalidades cálidas (ocres, madera, blanco roto)<br>
+                                • Imágenes: Primeros planos de alimentos, cocina rústica iluminada
+                            </td>
+                        </tr>
+                    </table>
                     
                     <div class="prompt-section">
                         <h4>Prompt para el video</h4>
@@ -374,6 +471,47 @@
                         <span class="tool-tag">Murf.ai</span>
                     </div>
                     
+                    <!-- Tabla de especificaciones para Video 2 -->
+                    <div class="table-header">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h4>Especificaciones Técnicas</h4>
+                    </div>
+                    <table class="specs-table">
+                        <tr>
+                            <th>Elemento</th>
+                            <th>Descripción</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Empresa</strong></td>
+                            <td>Cámping Ecos de Paz - Alojamiento rural sostenible</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Audiència</strong></td>
+                            <td>Adultos (30-55 años) buscando desconexión digital, parejas, familias con niños pequeños, amantes del ecoturismo y la naturaleza</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Missatge</strong></td>
+                            <td>Ofrecer un refugio de paz y reconexión con la naturaleza. Promover el turismo sostenible y experiencias auténticas lejos del estrés urbano</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Plataforma</strong></td>
+                            <td>Instagram Reels, TikTok, Facebook Stories, Pinterest (formato vertical 9:16)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Durada</strong></td>
+                            <td>60 segundos (formato óptimo para storytelling emocional)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Disseny</strong></td>
+                            <td>
+                                • Sonido: Música instrumental suave (guitarra/piano), sonidos naturales (pájaros, brisa, agua)<br>
+                                • Efectos: Slow-motion, time-lapse, cross-dissolve, fade transitions<br>
+                                • Colores: Paleta natural (verdes bosque, azules cielo, tonos tierra)<br>
+                                • Imágenes: Planos cinematográficos, hora dorada, escenas auténticas
+                            </td>
+                        </tr>
+                    </table>
+                    
                     <div class="prompt-section">
                         <h4>Prompt para el vídeo:</h4>
                         <div class="prompt-text">
@@ -392,41 +530,46 @@
                             - Texto superpuesto: 'Donde el tiempo se detiene...'
                             - Sonido: Canto de pájaros matutinos, brisa suave
                             - Transición suave con desenfoque
-
                             [10-25 segundos] - LAS INSTALACIONES
                             - Plano detalle: Cabaña de madera rústica con tejado de paja, chimenea humeante
                             - Plano medio: Tienda de campaña boutique con decoración bohemia, alfombras y cojines
                             - Plano detalle: Hamaca colgando entre dos robles centenarios
                             - Plano general: Zona común con fogata circular y bancos de tronco
                             - Texto: 'Alojamientos que abrazan la simplicidad'
-
                             [25-40 segundos] - EXPERIENCIAS EN LA NATURALEZA
                             - Plano secuencia: Senderismo por bosque de pinos, pies caminando sobre hojas secas
                             - Plano detalle: Manos sosteniendo una taza de café caliente con vapor
                             - Plano medio: Persona leyendo libro junto al río, reflejo en el agua
                             - Plano general: Vistas panorámicas de montañas al fondo
                             - Texto: 'Cada momento, una conexión'
-
                             [40-55 segundos] - MOMENTOS ESPECIALES
                             - Plano slow-motion: Fogata nocturna con chispas ascendiendo al cielo estrellado
                             - Plano time-lapse: Movimiento de nubes sobre las cabañas
                             - Plano detalle: Mesa con comida local (pan artesanal, miel, quesos)
                             - Plano medio: Persona practicando yoga al amanecer
                             - Texto: 'Encuentra tu paz interior'
-
                             [55-60 segundos] - CIERRE EMOCIONAL
                             - Plano ultra lento: Mariposa posándose en flor silvestre
                             - Logo del camping 'Ecos de Paz' con tipografía orgánica
                             - CTA final: 'Reserva tu escapada @ecosdepaz'
                             - Sonido final: Nota musical sostenida que se desvanece
+                            TÉCNICAS Y REQUISITOS:
+                            - Velocidad variable: 80% velocidad normal, con momentos clave en slow-motion (20-30%)
+                            - Transiciones: Suaves, tipo cross-dissolve y fade to black
+                            - Enfoque: Profundidad de campo variable, primeros planos con bokeh suave
+                            - Estabilización: Movimientos de cámara fluidos, como si fueran respiraciones
+                            - Relación de aspecto: 9:16 con áreas seguras para texto (márgenes superior/inferior)
+                            - Resolución: 1080x1920 mínimo
+                            VOZ EN OFF OPCIONAL (si se incluye):
+                            - Voz femenina suave, cálida, tono susurrante
+                            - Texto: 'En algún lugar entre los árboles y el cielo, existe un refugio donde el estrés se disuelve. Donde las conversaciones alrededor del fuego reemplazan las notificaciones. Donde cada amanecer es una promesa de tranquilidad. Ecos de Paz: más que un camping, un reencuentro contigo mismo.'
 
                             EMOCIONES A TRANSMITIR:
                             - Nostalgia por la simplicidad
                             - Anhelo de desconexión digital
                             - Serenidad interior
                             - Conexión con lo esencial
-                            - Renovación espiritual
-
+                            - Renovación espiritual 
                             Este video debe inspirar una sensación de escape inmediato, haciendo que el espectador suspire y piense: 'Necesito estar ahí'."
                         </div>
                     </div>
@@ -436,14 +579,14 @@
 
         <!-- Sección de herramientas utilizadas -->
         <section style="background: white; padding: 2rem; border-radius: 20px; margin: 3rem 0; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
-            <h2 style="margin-bottom: 1.5rem; color: var(--primary);"> Herramientas de IA Utilizadas</h2>
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary);">🛠️ Herramientas de IA Utilizadas</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
                 <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 15px; border-left: 5px solid var(--primary);">
                     <h4><i class="fas fa-comment-dots"></i> ChatGPT</h4>
                     <p>Generación de guiones, textos e ideas creativas.</p>
                 </div>
                 <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 15px; border-left: 5px solid var(--secondary);">
-                    <h4><i class="fas fa-video"></i> Fliki AI</h4>
+                    <h4><i class="fas fa-video"></i> Canva AI</h4>
                     <p>Creación de vídeos a partir de text con plantillas profesionales.</p>
                 </div>
                 <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 15px; border-left: 5px solid #10b981;">
@@ -466,5 +609,54 @@
             </div>
         </footer>
     </div>
+
+    <script>
+        // Filtrado de videos por cliente
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Quitar clase active de todos
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Añadir al clickeado
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const videos = document.querySelectorAll('.video-card');
+                
+                videos.forEach(video => {
+                    if (filter === 'all' || video.getAttribute('data-client') === filter) {
+                        video.classList.add('active');
+                    } else {
+                        video.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // Efecto hover mejorado para tarjetas
+        document.querySelectorAll('.video-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.video-header i');
+                if (icon) {
+                    icon.style.transform = 'scale(1.2)';
+                    icon.style.transition = 'transform 0.3s ease';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.video-header i');
+                if (icon) {
+                    icon.style.transform = 'scale(1)';
+                }
+            });
+        });
+
+        // Mostrar mensaje de carga (simulado)
+        window.addEventListener('load', function() {
+            console.log('🎬 Portafoli de vídeos IA carregat correctament');
+        });
+    </script>
 </body>
 </html>
